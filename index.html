@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnyWeed | Premier Cannabis Store & CBD Shop in München</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-light: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --primary: #00a88f;
+      --primary-hover: #008f7a;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: var(--primary-hover);
+    }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+      padding: 1rem 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .brand-logo img {
+      height: 40px;
+      width: auto;
+      border-radius: 6px;
+    }
+
+    .brand-logo span span {
+      color: var(--primary);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .header-cta a {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .header-cta a:hover {
+      background: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 6rem 2rem;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(248,250,252,0.85) 0%, rgba(248,250,252,0.95) 100%), 
+                  url('https://anyweed.com/wp-content/uploads/IMG_4745-scaled.jpg') center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-main);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .hero-btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      background: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(0, 168, 143, 0.08);
+    }
+
+    /* Sections General */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+      position: relative;
+      color: var(--text-main);
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--primary);
+      margin: 0.5rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+    }
+
+    .about-text strong {
+      color: var(--text-main);
+    }
+
+    .about-list {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .about-list li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .about-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .about-img img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      color: var(--primary);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Why Choose Us */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .why-card {
+      background: var(--bg-card);
+      border-left: 4px solid var(--primary);
+      border-top: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.5rem;
+      border-radius: 0 12px 12px 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .why-card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .why-card p {
+      color: var(--text-muted);
+    }
+
+    /* FAQ Section */
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .faq-question {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .faq-answer {
+      color: var(--text-muted);
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .contact-info {
+      background: var(--bg-card);
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    }
+
+    .contact-info p {
+      margin-bottom: 1rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+
+    .contact-list li {
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+    }
+
+    .contact-list strong {
+      color: var(--text-main);
+    }
+
+    .map-container {
+      width: 100%;
+      height: 100%;
+      min-height: 350px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Keywords Section */
+    .keywords-section {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-top: 3rem;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    }
+
+    .keywords-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .keywords-list li a {
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 500;
+      display: inline-block;
+    }
+
+    .keywords-list li a:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-card);
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand-logo">
+        <img src="https://d2jhqr4pscdphd.cloudfront.net/images/resized/55176196/s3-logo.jpg" alt="AnyWeed Logo">
+        <span>AnyWeed <span>Cannabis Store</span></span>
+      </a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-cta">
+        <a href="tel:+4915161089131">Call Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Your Premier <a href="https://anyweed.com" target="_blank"><strong>Cannabis Store</strong></a> in München</h1>
+        <p>Premium CBD products, high-quality hemp offerings, and smoking accessories — curated for quality, safety, and a relaxed lifestyle at our top-rated <a href="https://www.google.com/maps?cid=2399815067642485334" target="_blank"><strong>Cannabis Shop</strong></a>.</p>
+        <div class="hero-btn-group">
+          <a href="#services" class="btn-primary">Explore Products</a>
+          <a href="#contact" class="btn-secondary">Visit Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+      <h2 class="section-title">About Us</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p><strong>AnyWeed</strong> is your trusted local <a href="https://anyweed.com" target="_blank"><strong>Cannabis Store</strong></a> and specialized store located in the heart of München, Germany. We offer a curated selection of premium products, top-tier items, and essential accessories tailored to meet your individual preferences.</p>
+          <p>Our dedicated team combines in-depth product knowledge with a welcoming, customer-focused atmosphere—helping you discover the finest selections at our local <a href="https://www.google.com/maps?cid=2399815067642485334" target="_blank"><strong>Weed Shop</strong></a> in München.</p>
+          <ul class="about-list">
+            <li>Lab-tested, premium quality products from our top-rated <a href="https://anyweed.com" target="_blank"><strong>CBD Shop</strong></a></li>
+            <li>Knowledgeable staff offering personalized guidance</li>
+            <li>Convenient location in München with a relaxed vibe</li>
+          </ul>
+        </div>
+        <div class="about-img">
+          <img src="https://anyweed.com/wp-content/uploads/IMG_4745-scaled.jpg" alt="AnyWeed Store Front">
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR SERVICES SECTION -->
+    <section id="services">
+      <h2 class="section-title">Our Services</h2>
+      <div class="services-grid">
+        <div class="card">
+          <h3>Cannabis &amp; CBD Products</h3>
+          <p>Explore a carefully selected range of premium oils, flowers, extracts, and wellness items designed for purity at our premier <a href="https://anyweed.com" target="_blank"><strong>CBD Store</strong></a>.</p>
+        </div>
+        <div class="card">
+          <h3>Hemp Shop Essentials</h3>
+          <p>From sustainable textiles and accessories to organic consumer goods, visit our specialized <a href="https://anyweed.com" target="_blank"><strong>Hemp Shop</strong></a> for top-grade selections.</p>
+        </div>
+        <div class="card">
+          <h3>Smoke &amp; Head Shop Supplies</h3>
+          <p>Find high-quality glassware, rolling essentials, and lifestyle hardware carefully curated at our dedicated <a href="https://www.google.com/maps?cid=2399815067642485334" target="_blank"><strong>Smoke Shop</strong></a>.</p>
+        </div>
+        <div class="card">
+          <h3>Personalized Consultations</h3>
+          <p>Our experienced staff at the <a href="https://anyweed.com" target="_blank"><strong>Head Shop</strong></a> is always available in-store to guide you toward the right products tailored to your needs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE ANYWEED SECTION -->
+    <section id="why">
+      <h2 class="section-title">Why Choose AnyWeed?</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <h4>Premium Quality Assurance</h4>
+          <p>We source only high-standard, verified <a href="https://anyweed.com" target="_blank"><strong>Cannabis Products</strong></a> ensuring compliance, purity, and exceptional safety for our customers.</p>
+        </div>
+        <div class="why-card">
+          <h4>Expert In-Store Guidance</h4>
+          <p>Whether you are a beginner or experienced, our friendly team at our leading <a href="https://www.google.com/maps?cid=2399815067642485334" target="_blank"><strong>Weed Store</strong></a> provides clear advice and tailored suggestions.</p>
+        </div>
+        <div class="why-card">
+          <h4>Central &amp; Accessible Location</h4>
+          <p>Situated right on Paul-Heyse-Straße in München, stopping by our <a href="https://anyweed.com" target="_blank"><strong>Hemp Store</strong></a> is quick, easy, and convenient.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-container">
+        
+        <div class="faq-item">
+          <div class="faq-question">1. What products can I find at AnyWeed Cannabis Store?</div>
+          <div class="faq-answer">At AnyWeed, we carry a wide range of premium products, flower selections, wellness options, and accessories at our main <a href="https://anyweed.com" target="_blank"><strong>Cannabis Store</strong></a>.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">2. Are all products at your CBD Shop lab-tested and compliant?</div>
+          <div class="faq-answer">Yes, quality and transparency are our top priorities. All items at our leading <a href="https://anyweed.com" target="_blank"><strong>CBD Shop</strong></a> undergo strict quality standards and comply with regulatory limits.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">3. Do I need prior experience to visit your Weed Shop?</div>
+          <div class="faq-answer">Not at all! Whether you are completely new or looking for specific items, our knowledgeable team at our <a href="https://www.google.com/maps?cid=2399815067642485334" target="_blank"><strong>Weed Shop</strong></a> is here to help guide you.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">4. Where is AnyWeed located in München?</div>
+          <div class="faq-answer">We are conveniently located at Paul-Heyse-Straße 23, 80336 München, Germany. Visit our local <a href="https://www.google.com/maps?cid=2399815067642485334" target="_blank"><strong>Head Shop</strong></a> via Google Maps or drop by during store hours.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">5. Can I check product availability before visiting?</div>
+          <div class="faq-answer">Yes! You can contact our <a href="https://anyweed.com" target="_blank"><strong>Smoke Shop</strong></a> directly by phone at +49-1516-1089131 or visit our official website at https://anyweed.com to learn more about our lineup.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+      <h2 class="section-title">Contact Information</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p><strong>Business Name:</strong> AnyWeed</p>
+          <ul class="contact-list">
+            <li><strong>Address:</strong> Paul-Heyse-Straße 23, 80336 München, Germany</li>
+            <li><strong>Phone:</strong> <a href="tel:+4915161089131">+49-1516-1089131</a></li>
+            <li><strong>Website URL:</strong> <a href="https://anyweed.com" target="_blank" rel="noopener">https://anyweed.com</a></li>
+          </ul>
+        </div>
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2662.635644546792!2d11.556102800000001!3d48.1365495!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479ddf2045c8b1c7%3A0x214ddb16d975da56!2sAnyWeed!5e0!3m2!1sen!2s!4v1787619774133!5m2!1sen!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+
+      <!-- KEYWORDS & RELATED SEARCHES -->
+      <div class="keywords-section">
+        <h3>Related Keywords &amp; Products</h3>
+        <ul class="keywords-list">
+          <li><a href="https://www.google.com/maps?cid=2399815067642485334" target="_blank">Cannabis Shop</a></li>
+          <li><a href="https://anyweed.com" target="_blank">Cannabis Store</a></li>
+          <li><a href="https://www.google.com/maps?cid=2399815067642485334" target="_blank">Weed Shop</a></li>
+          <li><a href="https://anyweed.com" target="_blank">Weed Store</a></li>
+          <li><a href="https://anyweed.com" target="_blank">CBD Shop</a></li>
+          <li><a href="https://anyweed.com" target="_blank">CBD Store</a></li>
+          <li><a href="https://anyweed.com" target="_blank">Hemp Shop</a></li>
+          <li><a href="https://anyweed.com" target="_blank">Hemp Store</a></li>
+          <li><a href="https://www.google.com/maps?cid=2399815067642485334" target="_blank">Smoke Shop</a></li>
+          <li><a href="https://anyweed.com" target="_blank">Head Shop</a></li>
+          <li><a href="https://anyweed.com" target="_blank">Cannabis Products</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; <span id="year"></span> AnyWeed — All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
